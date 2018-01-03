@@ -17,4 +17,4 @@ The view has a few more settings than the dialog, you can set them with these me
 
 - **`getRecurrence()`**: Get the currently selected recurrence.
 
-If you want to remove the header in the recurrence creator, you can change its background color with attributes, see the wiki page for styling.
+If you want to remove the header in the recurrence creator, look at the example in the [styling section](https://github.com/maltaisn/recurpickerlib/wiki/Styling-the-view).
