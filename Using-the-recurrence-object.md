@@ -27,8 +27,8 @@ Here's an example of this last method:
 Recurrence r = new Recurrence(System.currentTimeMillis(), Recurrence.DAILY).setEndByCount(1000);
 List<Long> first900 = findRecurrences(-1, 900);  // Get first 900 recurrences
 
-// Get 1000 more recurrences based on last one computed. Because we provide baseRepeats=900, 
-// the method will only find 100 more events and not 1000.
+// Get 1000 more recurrences based on last one computed. Because we set baseRepeats 
+// to 900, the method will only find 100 more events and not 1000.
 List<Long> last = findRecurrencesBasedOn(first900.get(first900.size()-1), 900, -1, 1000);
 ```
 
