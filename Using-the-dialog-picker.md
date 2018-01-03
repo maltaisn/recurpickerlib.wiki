@@ -52,3 +52,9 @@ To show the picker, you must use these two methods:
 
 - `picker.setRecurrence(Recurrence r, long startDate)`: sets a recurrence to show in the dialog. The dialog does not save last selected recurrence, you must do it yourself by saving it in `onRecurrenceSelected` callback.
 - `picker.show(FragmentManager fm, String tag)`: shows the DialogFragment
+
+
+If you wish to get the `RecurrencePickerView` view that the dialog uses, you can call `getPickerView()`. Note that the view changes everytime the dialog is shown and on configuration changes, do not keep the old instante in memory, that's a memory leak!
+
+## Screenshots
+<img src="https://raw.githubusercontent.com/maltaisn/recurpickerlib/master/screenshots/monthly.gif" alt="Monthly recurrence" width="500px"/>
