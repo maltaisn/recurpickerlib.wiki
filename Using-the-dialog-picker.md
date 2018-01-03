@@ -11,6 +11,7 @@ public class MainActivity extends AppCompatActivity implements RecurrencePickerD
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        // Create date formats
         final DateFormat dateFormatLong = new SimpleDateFormat("EEE MMM dd, yyyy", Locale.ENGLISH);  // Sun Dec 31, 2017
         dateFormatShort = new SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH);  // 31-12-2017
 
@@ -31,6 +32,7 @@ public class MainActivity extends AppCompatActivity implements RecurrencePickerD
 
     @Override
     public void onRecurrenceSelected(Recurrence r) {
+        // Called when recurrence picker dialog creates a recurrence
         recurrence = r;
         Toast.makeText(this, "Recurrence selected: " +
                 r.format(this, dateFormatShort), Toast.LENGTH_LONG).show();
@@ -38,6 +40,7 @@ public class MainActivity extends AppCompatActivity implements RecurrencePickerD
 
     @Override
     public void onCancelled(Recurrence r) {
+        // Called when cancel button is clicked (if shown) or if dialog is cancelled by click outside
         Toast.makeText(this, "Picker dialog cancelled", Toast.LENGTH_SHORT).show();
     }
 }
