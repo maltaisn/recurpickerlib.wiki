@@ -1,0 +1,51 @@
+Here's an example activity that shows a recurrence picker dialog on a button click.
+
+```java
+public class MainActivity extends AppCompatActivity implements RecurrencePickerDialog.RecurrenceSelectedCallback {
+
+    private Recurrence recurrence;
+    private DateFormat dateFormatShort;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        final DateFormat dateFormatLong = new SimpleDateFormat("EEE MMM dd, yyyy", Locale.ENGLISH);  // Sun Dec 31, 2017
+        dateFormatShort = new SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH);  // 31-12-2017
+
+        final RecurrencePickerDialog picker = new RecurrencePickerDialog();
+        picker.setDateFormat(dateFormatShort, dateFormatLong);
+
+        Button btn = findViewById(R.id.btn);
+        btn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Open recurrence picker dialog
+                picker.setRecurrence(recurrence, System.currentTimeMillis());
+                picker.show(getFragmentManager(), "recur_picker");
+            }
+        });
+
+    }
+
+    @Override
+    public void onRecurrenceSelected(Recurrence r) {
+        recurrence = r;
+        Toast.makeText(this, "Recurrence selected: " +
+                r.format(this, dateFormatShort), Toast.LENGTH_LONG).show();
+    }
+
+    @Override
+    public void onCancelled(Recurrence r) {
+        Toast.makeText(this, "Picker dialog cancelled", Toast.LENGTH_SHORT).show();
+    }
+}
+```
+
+It is important to set date formats, otherwise the picker will use system's defaults, which are not necessarily the best.
+
+To show the picker, you must use these two methods:
+
+- `picker.setRecurrence(Recurrence r, long startDate)`: sets a recurrence to show in the dialog. The dialog does not save last selected recurrence, you must do it yourself by saving it in `onRecurrenceSelected` callback.
+- `picker.show(FragmentManager fm, String tag)`: shows the DialogFragment
