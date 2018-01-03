@@ -50,7 +50,7 @@ It is important to set date formats, otherwise the picker will use system's defa
 
 To show the picker, you must use these two methods:
 
-- `picker.setRecurrence(Recurrence r, long startDate)`: sets a recurrence to show in the dialog. The dialog does not save last selected recurrence, you must do it yourself by saving it in `onRecurrenceSelected` callback.
+- `picker.setRecurrence(Recurrence r, long startDate)`: sets a recurrence to show in the dialog. The dialog does not save last selected recurrence, you must do it yourself by saving it in `onRecurrenceSelected` callback, or use `getPickerView().getRecurrence()`. (I have not tested this, it should work)
 - `picker.show(FragmentManager fm, String tag)`: shows the DialogFragment
 
 
