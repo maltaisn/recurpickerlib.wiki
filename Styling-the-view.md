@@ -43,10 +43,12 @@ If you are declaring a `RecurrencePickerView` in a XML layout file, you can't us
 
 #### Recurrence creator attributes
 - `labelTextAppearance`: text appearance used for all labels and EditTexts in the recurrence creator
-- `freqSpinnerStyle`: style of the frequency spinner
-- `freqSpinnerItemStyle`: style of a frequency spinner item
+- `periodSpinnerStyle`: style of the period spinner
+- `periodSpinnerItemStyle`: style of a period spinner selected item
+- `periodSpinnerDropdownItemStyle`: style of a period spinner dropdown item
 - `endSpinnerStyle`: style of the end type spinner
-- `endSpinnerItemStyle`: style of an end type spinner item
+- `endSpinnerItemStyle`: style of a selected end type spinner selected item
+- `endSpinnerDropdownItemStyle`: style of a end type spinner dropdown item
 - `weekButtonStyle`: style of a day of week ToggleButton. Its color can be customized with the other attributes below.
 - `cancelButtonStyle`: style of the cancel button
 - `doneButtonStyle`: style of the done button
@@ -58,5 +60,12 @@ If you are declaring a `RecurrencePickerView` in a XML layout file, you can't us
 - `colorWeekButtonStrokeWidth`: width of the button's circle stroke
 - `colorWeekButtonTextChecked`: color of the button's text when checked
 - `colorWeekButtonTextUnchecked`:  color of the button's text when unchecked
+
+#### String arrays attributes
+- `optionListItemsText`: strings to use for default options list items
+- `periodSpinnerItemsText`: strings to use for period spinner items
+- `endSpinnerItemsText`: strings to use for end type spinner items in dropdown
+- `endSpinnerItemsTextAbbr`: strings to use for end type spinner items when selected (should be shorter)
+- `weekButtonsText`: strings to use for day of week buttons text
 
 There is no style attributes available for recurrence creator's individual labels and EditTexts, the switch and monthly settings radio buttons. If that could be useful for you, tell me, it isn't hard to add.
