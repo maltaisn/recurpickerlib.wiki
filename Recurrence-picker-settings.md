@@ -1,4 +1,6 @@
-The recurrence picker have several options to customize its appearance and behaviour. The same options can be applied on both the dialog and the view because both classes implements `RecurrencePickerSettings`. Each method returns the instance of the dialog or view so the methods can be chained like this: `picker.setRecurrence(r, date).setDateFormat(df1, df2).setMaxFrequency(70)`. Most methods should be called before showing the dialog, or the recurrence creator if using the picker view.
+The recurrence picker have several options to customize its appearance and behaviour. The same options can be applied on both the dialog and the view because both classes implements `RecurrencePickerSettings`. Each method returns the instance of the dialog or view so the methods can be chained like this: `picker.setRecurrence(r, date).setDateFormat(df1, df2).setMaxFrequency(70)`. 
+
+**NOTE: `setRecurrence` should be called last, just before showing the dialog**. If you are using the recurrence picker by itself, this also applies and you also have to set settings before showing the recurrence creator.
 
 - **`setDateFormat(@NonNull DateFormat endDateFormat, @NonNull DateFormat optionListDateFormat)`**
     - `endDateFormat`: date format used for showing end date in the recurrence creator. This one is usually shorter ex: 01-01-2018.
@@ -43,9 +45,29 @@ The recurrence picker have several options to customize its appearance and behav
 - **`setEnabledEndTypes(int types)`**: Set which end types are available to be used. Note that `END_BY_DATE_OR_COUNT` is not implemented. You must set at least one type. If that's the case, end type spinner will be disabled. If the only end type set is forever, end type spinner completely disappears.
     - `types`: bit field of `1 << [Recurrence.END_NEVER, END_BY_DATE and END_BY_COUNT]`.<br>Ex: `periods = (1 << Recurrence.END_BY_DATE) | (1 << Recurrence.END_BY_COUNT)` (Don't forget the parentheses!)<br>Another way would be to use binary literal ex: `periods = 0b111` (all types)
 
+- **`setOptionListDefaults(@Nullable Recurrence[] defaults, @Nullable CharSequence[] titles)`**: Change defaults in option list. Note that "Does not repeat" will always be shown. By default, a daily, weekly, monthly and yearly recurrences with frequency of 1 are used. Set both parameters to null to use the default settings.
+    - `defaults`: Array of recurrence to use as defaults, leave null to use default defaults. (that's right) You can set any start date for these recurrences before it gets overwritten by set start date.
+    - `titles`: Array of strings to use for each recurrence, leave null to use `Recurrence.format` as a title instead. You can leave specific items in array null to only format those.
+
+Here's an example of this method:
+```java
+Recurrence[] defaults = new Recurrence[]{
+		new Recurrence(0, Recurrence.DAILY).setFrequency(2),
+		new Recurrence(0, Recurrence.WEEKLY).setWeeklySetting(0b10000010),  // Weekends
+		new Recurrence(0, Recurrence.WEEKLY).setWeeklySetting(0b01111100),  // Weekdays
+};
+CharSequence[] titles = new CharSequence[]{
+		"Every 2 days",
+		"On weekends",
+		"On weekdays",
+};
+picker.setOptionListDefaults(defaults, titles);
+```
+
 ## Screenshots
-<img src="https://github.com/maltaisn/recurpickerlib/raw/master/screenshots/settings1.gif" alt="Monthly recurrence" width="500px"/>
+Result of the custom defaults example:
+<img src="https://github.com/maltaisn/recurpickerlib/raw/master/screenshots/custom_defaults.gif" alt="Custom defaults" width="500px"/>
 
-<img src="https://github.com/maltaisn/recurpickerlib/raw/master/screenshots/settings2.gif" alt="Monthly recurrence" width="500px"/>
+<img src="https://github.com/maltaisn/recurpickerlib/raw/master/screenshots/settings1.gif" alt="Settings1" width="500px"/>
 
-(The screenshots are from v1.0)
+<img src="https://github.com/maltaisn/recurpickerlib/raw/master/screenshots/settings2.gif" alt="Settings2" width="500px"/>
