@@ -41,9 +41,11 @@ The recurrence picker have several options to customize its appearance and behav
     - `periods `: bit field of `1 << [Recurrence.DAILY to Recurrence.YEARLY]`.<br>Ex: `periods = (1 << Recurrence.DAILY) | (1 << Recurrence.WEEKLY)` (Don't forget the parentheses!)<br>Another way would be to use binary literal ex: `periods = 0b1111` (all periods)
 
 - **`setEnabledEndTypes(int types)`**: Set which end types are available to be used. Note that `END_BY_DATE_OR_COUNT` is not implemented. You must set at least one type. If that's the case, end type spinner will be disabled. If the only end type set is forever, end type spinner completely disappears.
-    - `periods `: bit field of `1 << [Recurrence.END_NEVER, END_BY_DATE and END_BY_COUNT]`.<br>Ex: `periods = (1 << Recurrence.END_BY_DATE) | (1 << Recurrence.END_BY_COUNT)` (Don't forget the parentheses!)<br>Another way would be to use binary literal ex: `periods = 0b111` (all types)
+    - `types`: bit field of `1 << [Recurrence.END_NEVER, END_BY_DATE and END_BY_COUNT]`.<br>Ex: `periods = (1 << Recurrence.END_BY_DATE) | (1 << Recurrence.END_BY_COUNT)` (Don't forget the parentheses!)<br>Another way would be to use binary literal ex: `periods = 0b111` (all types)
 
 ## Screenshots
 <img src="https://github.com/maltaisn/recurpickerlib/raw/master/screenshots/settings1.gif" alt="Monthly recurrence" width="500px"/>
 
 <img src="https://github.com/maltaisn/recurpickerlib/raw/master/screenshots/settings2.gif" alt="Monthly recurrence" width="500px"/>
+
+(The screenshots are from v1.0)
