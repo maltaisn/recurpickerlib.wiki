@@ -24,8 +24,9 @@ The recurrence picker have several options to customize its appearance and behav
 - **`setDefaultEndCount(int count)`**: Set the number of events to show by default
     - `count`: Number of events to show by default. Default is 5 events.
 
-- **`setSkipOptionList(boolean skip)`**: Set whether to skip the first screen, the list of default recurrence options, and only show the recurrence creator.
-    - `skip`: Whether to skip it or not. Default is false.
+- **`setEnabledModes(boolean optionListEnabled, boolean creatorEnabled)`**: Select which modes are enabled: default options list and recurrence creator. At least one of them has to be.
+    - `optionListEnabled`: Whether to enable the default options list. Default is true.
+    - `creatorEnabled `: Whether to enable the recurrence creator. Default is true.
 
 - **`setShowDoneButtonInOptionList(boolean show)`**: Set whether to show the Done button in the first screen, the list of default recurrence options, or to hide it. If shown, listener won't be called when option is clicked, only when done button is.
     - `show`: Whether to show it or not. Default is false.
@@ -35,6 +36,12 @@ The recurrence picker have several options to customize its appearance and behav
 
 - **`setShowCancelButton(boolean show)`**: Set whether to show a cancel button or not. Cancel button is placed at the left side of the done button.
     - `show`: Whether to show it or not. Default is false.
+
+- **`setEnabledPeriods(int periods)`**: Set which periods are available to be used. Note that NONE period cannot be disabled. You must set at least one period.
+    - `periods `: bit field of `1 << [Recurrence.DAILY to Recurrence.YEARLY]`.<br>Ex: `periods = (1 << Recurrence.DAILY) | (1 << Recurrence.WEEKLY)` (Don't forget the parentheses!)<br>Another way would be to use binary literal ex: `periods = 0b1111` (all periods)
+
+- **`setEnabledEndTypes(int types)`**: Set which end types are available to be used. Note that `END_BY_DATE_OR_COUNT` is not implemented. You must set at least one type. If that's the case, end type spinner will be disabled. If the only end type set is forever, end type spinner completely disappears.
+    - `periods `: bit field of `1 << [Recurrence.END_NEVER, END_BY_DATE and END_BY_COUNT]`.<br>Ex: `periods = (1 << Recurrence.END_BY_DATE) | (1 << Recurrence.END_BY_COUNT)` (Don't forget the parentheses!)<br>Another way would be to use binary literal ex: `periods = 0b111` (all types)
 
 ## Screenshots
 <img src="https://github.com/maltaisn/recurpickerlib/raw/master/screenshots/settings1.gif" alt="Monthly recurrence" width="500px"/>
