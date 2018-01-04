@@ -2,6 +2,9 @@ After a recurrence is selected with the recurrence dialog or the view, you get a
 
 A few useful methods are provided with it:
 
+- **`boolean equals(Object obj)`**: Test if a recurrence is equal to another. This compares every field and checks if start dates and end dates are on the same day (not same millis)
+    - `obj`: recurrence to compare
+
 - **`String format(@NonNull Context context, @NonNull DateFormat dateFormat)`**: Get a localized formatted summary of the recurrence, for example *`Repeats every week on Sun, Fri; for 5 events`*, *`Does not repeat`*, or *`Repeats every month on the same day of the month`*.
     - `context`: context used to get localized strings
     - `dateFormat`: date format to use for end dates in the summary
