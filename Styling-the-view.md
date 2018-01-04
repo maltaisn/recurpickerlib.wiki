@@ -25,7 +25,7 @@ You can change attribute in your app's `styles.xml`
 </style>
 ```
 
-Parent style name is always the same as the attribute name, but starts with a capital letter. For example, attribute `freqSpinnerStyle` parent is `FreqSpinnerStyle`. It's important to specify the parent, because the parent style might define some attributes that you don't.
+Parent style name is similar to the attribute name, but starts with `Rp` (for Recurrence Picker) and a capital letter. For example, attribute `periodSpinnerStyle` parent is `RpPeriodSpinnerStyle`. It's important to specify the parent, because the parent style might define some attributes that you don't.
 
 If you are declaring a `RecurrencePickerView` in a XML layout file, you **can't** use `style="..."`, you must set it in your app's `styles.xml`
 
