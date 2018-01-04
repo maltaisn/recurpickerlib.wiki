@@ -25,9 +25,9 @@ You can change attribute in your app's `styles.xml`
 </style>
 ```
 
-Parent style name is always the same as the attribute name, but starts with a capital letter. For example, attribute `freqSpinnerStyle` parent is `FreqSpinnerStyle`. It's important to specify the parent, because the parent style defines mandatory attributes like `layout_width`.
+Parent style name is always the same as the attribute name, but starts with a capital letter. For example, attribute `freqSpinnerStyle` parent is `FreqSpinnerStyle`. It's important to specify the parent, because the parent style might define some attributes that you don't.
 
-If you are declaring a `RecurrencePickerView` in a XML layout file, you can't use `style="..."`, you must set it in your app's `styles.xml`
+If you are declaring a `RecurrencePickerView` in a XML layout file, you **can't** use `style="..."`, you must set it in your app's `styles.xml`
 
 ## Available attributes
 #### General attributes
@@ -39,7 +39,8 @@ If you are declaring a `RecurrencePickerView` in a XML layout file, you can't us
 - `optionItemStyle`: option list item TextView style
 - `optionItemSelectedColor`: option list item selected color
 - `optionItemUnselectedColor`: option list item unselected color
-- `optionCheckStyle`: option list item check ImageView style, parent is `OptionCheckStyle`
+- `optionCheckStyle`: option list item check ImageView style
+- `optionCheckSize`: option list item check width and height
 
 #### Recurrence creator attributes
 - `labelTextAppearance`: text appearance used for all labels and EditTexts in the recurrence creator
@@ -59,7 +60,8 @@ If you are declaring a `RecurrencePickerView` in a XML layout file, you can't us
 - `colorWeekButtonStroke`: color of the button's circle stroke
 - `colorWeekButtonStrokeWidth`: width of the button's circle stroke
 - `colorWeekButtonTextChecked`: color of the button's text when checked
-- `colorWeekButtonTextUnchecked`:  color of the button's text when unchecked
+- `colorWeekButtonTextUnchecked`: color of the button's text when unchecked
+- `weekButtonSize`: button width and height
 
 #### String arrays attributes
 - `optionListItemsText`: strings to use for default options list items
