@@ -64,10 +64,11 @@ If you are declaring a `RecurrencePickerView` in a XML layout file, you **can't*
 - `weekButtonSize`: button width and height
 
 #### String arrays attributes
-- `optionListItemsText`: strings to use for default options list items
 - `periodSpinnerItemsText`: strings to use for period spinner items
 - `endSpinnerItemsText`: strings to use for end type spinner items in dropdown
 - `endSpinnerItemsTextAbbr`: strings to use for end type spinner items when selected (should be shorter)
 - `weekButtonsText`: strings to use for day of week buttons text
+- `optionListNoneText`: string to use for "Does not repeat" item in default options list
+- `optionListCustomText`: string to use for "Custom..." item in default options list
 
 There is no style attributes available for recurrence creator's individual labels and EditTexts, the switch and monthly settings radio buttons. If that could be useful for you, tell me, it isn't hard to add.
