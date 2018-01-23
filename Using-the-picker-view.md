@@ -17,4 +17,13 @@ The view has a few more settings than the dialog, you can set them with these me
 
 - **`getRecurrence()`**: Get the currently selected recurrence.
 
-If you want to remove the header in the recurrence creator, look at the example in the [styling section](https://github.com/maltaisn/recurpickerlib/wiki/Styling-the-view).
+### Using the view in a dialog
+Don't forget that if you are using the view in a dialog, you need to call:
+
+- **`setIsInDialog(true)`** to notice the view that it is in a dialog.
+
+- **`showDateDialogIfNeeded()`**: you need to call this method in your dialog's `onShow` listener to notice the view that it can now restore the date dialog if it was opened before restoring. This prevents the date dialog from being displayed behind your dialog because it was shown first.
+
+For more information, look at the default [`RecurrencePickerDialog`](https://github.com/maltaisn/recurpickerlib/blob/master/recurpicker/src/main/java/com/maltaisn/recurpicker/RecurrencePickerDialog.java) source code.
+
+If you need to remove the header in the recurrence creator, look at the example in the [styling section](https://github.com/maltaisn/recurpickerlib/wiki/Styling-the-view).
