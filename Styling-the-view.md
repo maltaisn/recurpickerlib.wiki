@@ -27,7 +27,7 @@ You can change attribute in your app's `styles.xml`
 
 Parent style name is similar to the attribute name, but starts with `Rp` (for Recurrence Picker) and a capital letter. For example, attribute `periodSpinnerStyle` parent is `RpPeriodSpinnerStyle`. It's important to specify the parent, because the parent style might define some attributes that you don't.
 
-If you are declaring a `RecurrencePickerView` in a XML layout file, you **can't** use `style="..."`, you must set it in your app's `styles.xml`
+If you are declaring a `RecurrencePickerView` in a XML layout file, you **can't** use `style="..."`, you must set it in your app's `styles.xml`. (Actually `android:theme` might work, it's worth trying)
 
 ## Available attributes
 #### General attributes
