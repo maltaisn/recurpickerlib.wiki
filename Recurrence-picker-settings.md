@@ -65,9 +65,9 @@ picker.setOptionListDefaults(defaults, titles);
 ```
 
 ## Screenshots
-Result of the custom defaults example:
-<img src="https://raw.githubusercontent.com/maltaisn/recurpickerlib/master/screenshots/custom_defaults.png" alt="Custom defaults" width="500px"/>
+Result of the custom defaults example:<br>
+<img src="https://raw.githubusercontent.com/maltaisn/recurpickerlib/master/screenshots/custom_defaults.png" alt="Custom defaults" width="350px"/>
 
-<img src="https://github.com/maltaisn/recurpickerlib/raw/master/screenshots/settings1.gif" alt="Settings1" width="500px"/>
-
-<img src="https://github.com/maltaisn/recurpickerlib/raw/master/screenshots/settings2.gif" alt="Settings2" width="500px"/>
+Other settings:<br>
+<img src="https://github.com/maltaisn/recurpickerlib/raw/master/screenshots/settings1.gif" alt="Settings1" width="350px"/>
+<img src="https://github.com/maltaisn/recurpickerlib/raw/master/screenshots/settings2.gif" alt="Settings2" width="350px"/>
