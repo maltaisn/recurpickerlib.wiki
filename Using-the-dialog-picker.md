@@ -54,7 +54,9 @@ To show the picker, you must use these two methods:
 - `picker.show(FragmentManager fm, String tag)`: shows the DialogFragment
 
 
-If you wish to get the `RecurrencePickerView` view that the dialog uses, you can call `getPickerView()`. Note that the view changes everytime the dialog is shown and on configuration changes, do not keep the old instante in memory, that's a memory leak!
+If you wish to get the `RecurrencePickerView` view that the dialog uses, you can call `getPickerView()`. Note that the view changes everytime the dialog is shown and on configuration changes, do not keep the old instance in memory, that's a memory leak!
+
+To use the dialog with a fragment, you must call `setTargetFragment(Fragment)` on the dialog to be able to receive the callbacks.
 
 ## Screenshots
 <img src="https://raw.githubusercontent.com/maltaisn/recurpickerlib/master/screenshots/monthly.gif" alt="Monthly recurrence" width="500px"/>
