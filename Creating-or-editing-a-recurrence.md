@@ -28,7 +28,7 @@ Following methods can be used to edit a recurrence, but also set the settings on
     - `freq`: the recurrence frequency i.e. how many periods between two recurrences. Minimum is 1 for repeating every period.<br><br>This method removes the `default` attribute
 
 - **`setWeeklySettings(int days)`**
-    - `days`: days of the week on which weekly recurrence happens.<br><br>The parameter is a bit field of `1 << Calendar.SUNDAY-SATURDAY`, for example you could `int days = (1 << Calendar.SATURDAY) | (1 << Calendar.SUNDAY)` to repeat on weekends. You can also use binary literals like this `0b10000010` (on weekends) If parameter is 0 or 1 (no days), the recurrence will become "Does not repeat". If setting all days and frequency is 1, the recurrence becomes daily. So make sure to set frequency before weekly settings.<br><br>This method may remove the `default` attribute
+    - `days`: days of the week on which weekly recurrence happens.<br><br>The parameter is a bit field of ` Recurrence.SUNDAY-SATURDAY` values. If parameter is 0 or 1 (no days), the recurrence will become "Does not repeat". If setting all days and frequency is 1, the recurrence becomes daily. So make sure to set frequency before weekly settings.
 
 - **`setMonthlySettings(int option)`**
     - `option`: when to repeat recurrence in the month, must be one of `Recurrence.SAME_DAY_OF_MONTH`, `SAME_DAY_OF_WEEK` or `LAST_DAY_OF_MONTH`.
@@ -37,9 +37,6 @@ Following methods can be used to edit a recurrence, but also set the settings on
 - **`setEndByDate(long date)`**
     - `date`: date in millis on which recurrence stops. Note that recurrence can happen on this day.
 - **`setEndByCount(int count)`**
-    - `count`: the number of events after which to stop the recurrence
-- **`setEndByDateOrCount(long date, int count)`**: Set the recurrence to end after a date or a number of events, whichever comes first. The recurrence picker view has no interface for setting this.
-    - `date`: date in millis on which recurrence stops. Note that recurrence can happen on this day.
     - `count`: the number of events after which to stop the recurrence
 
 - **`setDefault(boolean flag)`**
