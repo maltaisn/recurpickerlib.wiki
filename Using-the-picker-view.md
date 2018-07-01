@@ -22,7 +22,7 @@ Don't forget that if you are using the view in a dialog, you need to call:
 
 - **`setIsInDialog(true)`** to notify the view that it is in a dialog.
 
-- **`showDateDialogIfNeeded()`**: you need to call this method in your dialog's `onShow` listener to notice the view that it can now restore the date dialog if it was opened before restoring. This prevents the date dialog from being displayed behind your dialog because it was shown first.
+- **`showDateDialogIfNeeded()`**: you need to call this method in your dialog's `onShow` listener to notify the view that it can now restore the date dialog if it was opened before restoring. This prevents the date dialog from being displayed behind your dialog because it was shown first.
 
 For more information, look at the default [`RecurrencePickerDialog`](https://github.com/maltaisn/recurpickerlib/blob/master/recurpicker/src/main/java/com/maltaisn/recurpicker/RecurrencePickerDialog.java) source code.
 
