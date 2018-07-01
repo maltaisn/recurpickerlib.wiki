@@ -5,12 +5,8 @@ A few useful methods are provided with it:
 - **`boolean equals(Object obj)`**: Test if a recurrence is equal to another. This compares every field and checks if start dates and end dates are on the same day (not same millis)
     - `obj`: recurrence to compare
 
-- **`String format(@NonNull Context context, @NonNull DateFormat dateFormat)`**: Get a localized formatted summary of the recurrence, for example *`Repeats every week on Sun, Fri; for 5 events`*, *`Does not repeat`*, or *`Repeats every month on the same day of the month`*.
-    - `context`: context used to get localized strings
-    - `dateFormat`: date format to use for end dates in the summary
-
-- **`boolean isRepeatedOnDayOfWeek(int day)`**: Check if the recurrence is repeated on a day of the week, if period is`WEEKLY`. You can also use `getDaySetting()` to get the bit field of all days, or the monthly option if period is `MONTHLY`.
-    - `day`: any of `Calendar.SUNDAY` to `Calendar.SATURDAY`
+- **`boolean isRepeatedOnDaysOfWeek(int days)`**: Check if the recurrence is repeated on a day of the week, if period is `WEEKLY`. You can also use `getDaySetting()` to get the bit field of all days, or the monthly option if period is `MONTHLY`.
+    - `days`: bit field of `Recurrence.SUNDAY` to `Recurrence.SATURDAY`
 
 - **`List<Long> findRecurrences(long from, int amount)`**: Get recurrence's of the recurrence.
     - `from`: date in milliseconds after which to get recurrence, set to -1 to get recurrences after starting date.
