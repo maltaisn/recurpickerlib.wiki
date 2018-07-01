@@ -31,5 +31,13 @@ List<Long> first900 = findRecurrences(-1, 900);  // Get first 900 recurrences
 List<Long> last = findRecurrencesBasedOn(first900.get(first900.size()-1), 900, -1, 1000);
 ```
 
+## Saving the recurrence
+The Recurrence class implements Parcelable, allowing you to save it to a Bundle across configuration changes for example. Additionally, it is also possible to serialize it to a byte array and parse it back.
+
+- **`toByteArray()`**: serializes the recurrence to a `byte[]` of length `Recurrence.BYTE_ARRAY_LENGTH`;
+- `new Recurrence(byte[] array, int index)`: create a recurrence from a byte array
+    - `array`: byte array containing the recurrence.
+    - `index`: index at which the recurrence starts in the byte array.
+
 ## Editing a recurrence
 If you wish to edit a recurrence, take a look at [Creating or editing a recurrence](https://github.com/maltaisn/recurpickerlib/wiki/Creating-or-editing-a-recurrence).
