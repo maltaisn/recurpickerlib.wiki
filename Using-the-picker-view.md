@@ -20,7 +20,7 @@ The view has a few more settings than the dialog, you can set them with these me
 ### Using the view in a dialog
 Don't forget that if you are using the view in a dialog, you need to call:
 
-- **`setIsInDialog(true)`** to notice the view that it is in a dialog.
+- **`setIsInDialog(true)`** to notify the view that it is in a dialog.
 
 - **`showDateDialogIfNeeded()`**: you need to call this method in your dialog's `onShow` listener to notice the view that it can now restore the date dialog if it was opened before restoring. This prevents the date dialog from being displayed behind your dialog because it was shown first.
 
