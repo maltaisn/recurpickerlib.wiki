@@ -28,7 +28,7 @@ Following methods can be used to edit a recurrence, but also set the settings on
     - `freq`: the recurrence frequency i.e. how many periods between two recurrences. Minimum is 1 for repeating every period.<br><br>This method removes the `default` attribute
 
 - **`setWeeklySettings(int days)`**
-    - `days`: days of the week on which weekly recurrence happens.<br><br>The parameter is a bit field of ` Recurrence.SUNDAY-SATURDAY` values. If parameter is 0 or 1 (no days), the recurrence will become "Does not repeat". If setting all days and frequency is 1, the recurrence becomes daily. So make sure to set frequency before weekly settings.
+    - `days`: days of the week on which weekly recurrence happens.<br><br>The parameter is a bit field of  `Recurrence.SUNDAY` to `Recurrence.SATURDAY` values. If parameter is 0 or 1 (no days), the recurrence will become "Does not repeat". If setting all days and frequency is 1, the recurrence becomes daily. So make sure to set frequency before weekly settings.
 
 - **`setMonthlySettings(int option)`**
     - `option`: when to repeat recurrence in the month, must be one of `Recurrence.SAME_DAY_OF_MONTH`, `SAME_DAY_OF_WEEK` or `LAST_DAY_OF_MONTH`.
