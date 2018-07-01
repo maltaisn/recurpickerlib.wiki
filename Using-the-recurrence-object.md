@@ -35,6 +35,7 @@ List<Long> last = findRecurrencesBasedOn(first900.get(first900.size()-1), 900, -
 The Recurrence class implements Parcelable, allowing you to save it to a Bundle across configuration changes for example. Additionally, it is also possible to serialize it to a byte array and parse it back.
 
 - **`toByteArray()`**: serializes the recurrence to a `byte[]` of length `Recurrence.BYTE_ARRAY_LENGTH`;
+
 - `new Recurrence(byte[] array, int index)`: create a recurrence from a byte array
     - `array`: byte array containing the recurrence.
     - `index`: index at which the recurrence starts in the byte array.
