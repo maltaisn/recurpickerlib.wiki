@@ -4,6 +4,7 @@ Here's an example activity that shows a recurrence picker dialog on a button cli
 public class MainActivity extends AppCompatActivity implements RecurrencePickerDialog.RecurrenceSelectedCallback {
 
     private Recurrence recurrence;
+    private RecurrenceFormat formatter;
     private DateFormat dateFormatShort;
 
     @Override
@@ -14,6 +15,9 @@ public class MainActivity extends AppCompatActivity implements RecurrencePickerD
         // Create date formats
         final DateFormat dateFormatLong = new SimpleDateFormat("EEE MMM dd, yyyy", Locale.ENGLISH);  // Sun Dec 31, 2017
         dateFormatShort = new SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH);  // 31-12-2017
+
+        // Create the recurrence formatter, used to create a localized recurrence text.
+        formatter = new RecurrenceFormat(this, dateFormatLong);
 
         final RecurrencePickerDialog picker = new RecurrencePickerDialog();
         picker.setDateFormat(dateFormatShort, dateFormatLong);
@@ -31,15 +35,15 @@ public class MainActivity extends AppCompatActivity implements RecurrencePickerD
     }
 
     @Override
-    public void onRecurrenceSelected(Recurrence r) {
+    public void onRecurrencePickerSelected(Recurrence r) {
         // Called when recurrence picker dialog creates a recurrence
         recurrence = r;
         Toast.makeText(this, "Recurrence selected: " +
-                r.format(this, dateFormatShort), Toast.LENGTH_LONG).show();
+                formatter.format(recurrence), Toast.LENGTH_LONG).show();
     }
 
     @Override
-    public void onCancelled(Recurrence r) {
+    public void onRecurrencePickerCancelled(Recurrence r) {
         // Called when cancel button is clicked (if shown) or if dialog is cancelled by click outside
         Toast.makeText(this, "Picker dialog cancelled", Toast.LENGTH_SHORT).show();
     }
