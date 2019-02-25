@@ -38,7 +38,7 @@ The Recurrence class implements Parcelable, allowing you to save it to a Bundle 
 
 - `new Recurrence(byte[] array, int index)`: create a recurrence from a byte array
     - `array`: byte array containing the recurrence.
-    - `index`: index at which the recurrence starts in the byte array.
+    - `index`: index at which the recurrence sequence starts in the byte array. Probably 0 is most cases.
 
 ## Editing a recurrence
 If you wish to edit a recurrence, take a look at [Creating or editing a recurrence](https://github.com/maltaisn/recurpickerlib/wiki/Creating-or-editing-a-recurrence).
