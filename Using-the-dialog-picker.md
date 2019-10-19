@@ -1,66 +1,118 @@
-Here's an example activity that shows a recurrence picker dialog on a button click.
+Here's an example activity that shows a recurrence list dialog on a button click and a recurrence picker fragment if "Custom..." is clicked in the list dialog.
+###### Kotlin
+```kotlin
+class MainActivity : AppCompatActivity(), RecurrenceListCallback, RecurrencePickerCallback {
 
-```java
-public class MainActivity extends AppCompatActivity implements RecurrencePickerDialog.RecurrenceSelectedCallback {
+    private var selectedRecurrence = Recurrence(Recurrence.Period.NONE)
+        set(value) {
+            field = value
+            Toast.makeText(this, "Recurrence selected: " +
+                    settings.formatter.format(this, value, startDate), Toast.LENGTH_SHORT).show()
+        }
+    
+    private val settings = RecurrencePickerSettings()
+    private val startDate = System.currentTimeMillis()
 
-    private Recurrence recurrence;
-    private RecurrenceFormat formatter;
-    private DateFormat dateFormatShort;
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-
-        // Create date formats
-        final DateFormat dateFormatLong = new SimpleDateFormat("EEE MMM dd, yyyy", Locale.ENGLISH);  // Sun Dec 31, 2017
-        dateFormatShort = new SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH);  // 31-12-2017
-
-        // Create the recurrence formatter, used to create a localized recurrence text.
-        formatter = new RecurrenceFormat(this, dateFormatLong);
-
-        final RecurrencePickerDialog picker = new RecurrencePickerDialog();
-        picker.setDateFormat(dateFormatShort, dateFormatLong);
-
-        Button btn = findViewById(R.id.btn);
-        btn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // Open recurrence picker dialog
-                picker.setRecurrence(recurrence, System.currentTimeMillis());
-                picker.show(getFragmentManager(), "recur_picker");
-            }
-        });
-
+    private val listDialog by lazy { RecurrenceListDialog.newInstance(settings) }
+    private val pickerFragment by lazy { RecurrencePickerFragment.newInstance(settings) }
+    
+    override fun onCreate(state: Bundle?) {
+        super.onCreate(state)
+        setContentView(R.layout.activity_main)
+        
+        val btn: Button = findViewById(R.id.show_picker_btn)
+        btn.setOnClickListener {
+            listDialog.selectedRecurrence = selectedRecurrence
+            listDialog.startDate = startDate
+            listDialog.show(supportFragmentManager, "recurrence-list-dialog")
+        }
     }
 
-    @Override
-    public void onRecurrencePickerSelected(Recurrence r) {
-        // Called when recurrence picker dialog creates a recurrence
-        recurrence = r;
-        Toast.makeText(this, "Recurrence selected: " +
-                formatter.format(recurrence), Toast.LENGTH_LONG).show();
+    override fun onRecurrenceCustomClicked() {
+        // The "Custom..." item in the recurrence list dialog was clicked. Show the picker fragment.
+        pickerFragment.selectedRecurrence = selectedRecurrence
+        pickerFragment.startDate = startDate
+        supportFragmentManager.beginTransaction()
+                .add(R.id.picker_fragment_container, pickerFragment, "recurrence-picker-fragment")
+                .setTransition(FragmentTransaction.TRANSIT_FRAGMENT_FADE)
+                .addToBackStack(null)
+                .commit()
     }
 
-    @Override
-    public void onRecurrencePickerCancelled(Recurrence r) {
-        // Called when cancel button is clicked (if shown) or if dialog is cancelled by click outside
-        Toast.makeText(this, "Picker dialog cancelled", Toast.LENGTH_SHORT).show();
+    override fun onRecurrencePresetSelected(recurrence: Recurrence) {
+        // A recurrence preset item in the recurrence list dialog was selected.
+        selectedRecurrence = recurrence
+    }
+
+    override fun onRecurrenceCreated(recurrence: Recurrence) {
+        // A custom recurrence was created with the recurrence picker fragment.
+        selectedRecurrence = recurrence
     }
 }
 ```
 
-It is important to set date formats, otherwise the picker will use system's defaults, which are not necessarily the best.
+###### Java
+```java
+public class MainActivity extends AppCompatActivity
+        implements RecurrenceListCallback, RecurrencePickerCallback {
 
-To show the picker, you must use these two methods:
+    private Recurrence selectedRecurrence = Recurrence.DOES_NOT_REPEAT;
 
-- `picker.setRecurrence(Recurrence r, long startDate)`: sets a recurrence to show in the dialog. The dialog does not save last selected recurrence, you must do it yourself by saving it in `onRecurrenceSelected` callback, or use `getPickerView().getRecurrence()`. (I have not tested this, it should work)
-- `picker.show(FragmentManager fm, String tag)`: shows the DialogFragment
+    private RecurrencePickerSettings settings = new RecurrencePickerSettings.Builder().build();
+    private long startDate = System.currentTimeMillis();
 
+    private RecurrenceListDialog listDialog;
+    private RecurrencePickerFragment pickerFragment;
 
-If you wish to get the `RecurrencePickerView` view that the dialog uses, you can call `getPickerView()`. Note that the view changes everytime the dialog is shown and on configuration changes, do not keep the old instance in memory, that's a memory leak!
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
 
-To use the dialog with a fragment, you must call `setTargetFragment(Fragment)` on the dialog to be able to receive the callbacks.
+        listDialog = RecurrenceListDialog.newInstance(settings);
+        pickerFragment = RecurrencePickerFragment.newInstance(settings);
 
-## Screenshots
-<img src="https://raw.githubusercontent.com/maltaisn/recurpickerlib/master/screenshots/monthly.gif" alt="Monthly recurrence" width="500px"/>
+        Button btn = findViewById(R.id.show_picker_btn);
+        btn.setOnClickListener(v -> {
+            listDialog.setSelectedRecurrence(selectedRecurrence);
+            listDialog.setStartDate(startDate);
+            listDialog.show(getSupportFragmentManager(), "recurrence-list-dialog");
+        });
+    }
+
+    @Override
+    public void onRecurrenceCustomClicked() {
+        // The "Custom..." item in the recurrence list dialog was clicked. Show the picker fragment.
+        pickerFragment.setSelectedRecurrence(selectedRecurrence);
+        pickerFragment.setStartDate(startDate);
+        getSupportFragmentManager().beginTransaction()
+                .add(R.id.picker_fragment_container, pickerFragment, "recurrence-picker-fragment")
+                .setTransition(FragmentTransaction.TRANSIT_FRAGMENT_FADE)
+                .addToBackStack(null)
+                .commit();
+    }
+
+    @Override
+    public void onRecurrencePresetSelected(@NotNull Recurrence recurrence) {
+        // A recurrence preset item in the recurrence list dialog was selected.
+        setSelectedRecurrence(recurrence);
+    }
+
+    @Override
+    public void onRecurrenceCreated(@NotNull Recurrence recurrence) {
+        // A custom recurrence was created with the recurrence picker fragment.
+        setSelectedRecurrence(recurrence);
+    }
+
+    private void setSelectedRecurrence(Recurrence recurrence) {
+        selectedRecurrence = recurrence;
+        Toast.makeText(this, "Recurrence selected: " +
+                settings.getFormatter().format(this, recurrence, startDate), Toast.LENGTH_SHORT).show();
+    }
+}
+```
+This code corresponds to the following result:
+
+<img src="https://raw.githubusercontent.com/maltaisn/recurpickerlib/master/screenshots/demo1.gif" width="50%" alt="List + fragment demo"/>
+
+A more advanced example can be found in the [demo app](https://github.com/maltaisn/recurpickerlib/tree/master/app/src/main/kotlin/com/maltaisn/recurpicker/demo).
