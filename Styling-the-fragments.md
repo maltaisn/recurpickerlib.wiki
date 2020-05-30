@@ -27,7 +27,7 @@ Parent style name is always the same as the attribute name but starts with a cap
 ## Available attributes
 #### General
 - `rpTextAppearance`: Body text appearance used for most labels.
-- `rpToolbarThemeOverlay`: Toolbar theme overlay used in picker fragment.
+- `rpToolbarThemeOverlay`: Toolbar theme overlay used in the picker fragment.
 
 #### Recurrence list dialog
 - `rpListStyle`: Style of the recurrence list RecyclerView.
@@ -41,5 +41,5 @@ Parent style name is always the same as the attribute name but starts with a cap
 - `rpPickerInputStyle`: Style for the number inputs (TextInputEditText).
 - `rpPickerDropdownLayoutStyle`: Style for the dropdown layouts (TextInputLayout).
 - `rpPickerDropdownStyle`: Style for the dropdowns (TextInputEditText).
-- `rpPickerWeekBtnStyle`: Style for a day of week button in RecurrencePickerFragment (ToggleButton).
-- `rpPickerDialogWeekBtnStyle`: Style for a day of week button in RecurrencePickerDialog (ToggleButton).
+- `rpPickerWeekBtnStyle`: Style for a day of week button in RecurrencePickerFragment (MaterialButton).
+- `rpPickerDialogWeekBtnStyle`: Style for a day of week button in RecurrencePickerDialog (MaterialButton).
