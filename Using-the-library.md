@@ -111,7 +111,7 @@ public class MainActivity extends AppCompatActivity
     }
 }
 ```
-This code corresponds to the following result:
+This code corresponds to the following flow (preset list then picker fragment):
 
 <img src="https://raw.githubusercontent.com/maltaisn/recurpickerlib/master/screenshots/demo1.gif" width="50%" alt="List + fragment demo"/>
 
